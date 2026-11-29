@@ -144,7 +144,7 @@ struct HelpSheet: View {
                 Spacer()
                 Button { dismiss() } label: { BrandIcon( "xmark.circle.fill").font(.fh_title).foregroundStyle(Color.muted) }.accessibilityLabel("Close help").accessibilityIdentifier("help-close")
             }
-            ExerciseVideo(ex: exercise, iconFallback: false).frame(maxWidth: .infinity, maxHeight: 220)
+            ExerciseVideo(ex: exercise, iconFallback: false).id(exercise.id).frame(maxWidth: .infinity, maxHeight: 220)
             if let h = HelpText.help(for: exercise.id) {
                 let lines = HelpText.display(h)
                 ScrollView { VStack(alignment: .leading, spacing: 10) {

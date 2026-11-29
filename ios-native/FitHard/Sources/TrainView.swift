@@ -227,7 +227,7 @@ struct ExerciseDetail: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text(e.name).font(.fh_title_b).foregroundStyle(Color.ink).accessibilityIdentifier("detail-name")
-                ExerciseVideo(ex: e, fullScreen: true).frame(maxHeight: UIScreen.main.bounds.height * 0.5).background(Color.surface, in: RoundedRectangle(cornerRadius: 20))
+                ExerciseVideo(ex: e, fullScreen: true).id(e.id).frame(maxHeight: UIScreen.main.bounds.height * 0.5).background(Color.surface, in: RoundedRectangle(cornerRadius: 20))
                 Flow { Chip(label: e.partLabel ?? e.part, on: false) {}; Chip(label: equipName(e.equipment), on: false) {}; Chip(label: levelName(e.level), on: false) {} }
                 HStack { Spacer(); ExerciseHeart(e: e); HelpButton(exercise: e) }
                 Card { SectionTitle(text: "How"); Text(e.cue) }

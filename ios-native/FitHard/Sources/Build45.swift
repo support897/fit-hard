@@ -127,7 +127,7 @@ struct ExerciseGuide: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(ex.name).font(.fh_title3_b).foregroundStyle(Color.ink)
-            ExerciseVideo(ex: ex)
+            ExerciseVideo(ex: ex).id(ex.id)
             if let h = HelpText.help(for: ex.id) {
                 Text(h.i).font(.fh_subheadline).foregroundStyle(Color.ink)
                 ForEach(Array(h.s.enumerated()), id: \.offset) { i, s in

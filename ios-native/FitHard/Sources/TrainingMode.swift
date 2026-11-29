@@ -116,7 +116,7 @@ struct TrainingMode: View {
                             .accessibilityLabel("Close full screen").accessibilityIdentifier("focus-close")
                     }
                     Spacer(minLength: 0)
-                    ExerciseVideo(ex: ex, playing: workEnd != nil).frame(maxWidth: .infinity)
+                    ExerciseVideo(ex: ex, playing: workEnd != nil).id(ex.id).frame(maxWidth: .infinity)
                         .background(Color.surface, in: RoundedRectangle(cornerRadius: 20)).clipShape(RoundedRectangle(cornerRadius: 20))
                     Text(ex.name).font(.fh_title3_b).foregroundStyle(Color.ink).multilineTextAlignment(.center)
                     Spacer(minLength: 0)
@@ -155,7 +155,7 @@ struct TrainingMode: View {
                 }
             }
             Text(ex.name).font(.fh_title_b).multilineTextAlignment(.center).foregroundStyle(Color.ink).accessibilityIdentifier("train-exercise")
-            ExerciseVideo(ex: ex, playing: workEnd != nil).frame(maxWidth: .infinity, maxHeight: 220).layoutPriority(1)
+            ExerciseVideo(ex: ex, playing: workEnd != nil).id(ex.id).frame(maxWidth: .infinity, maxHeight: 220).layoutPriority(1)
                     .background(Color.surface, in: RoundedRectangle(cornerRadius: 20))
                     .overlay(alignment: .bottomTrailing) {
                         Button { focus = .picture } label: { BrandIcon("arrow.expand").font(.fh_subheadline_b).foregroundStyle(Color.sage).frame(width: 44, height: 44).background(Color.tint, in: Circle()) }
